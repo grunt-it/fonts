@@ -18,10 +18,11 @@
 	"assets": {
 		"directory": "./public",
 		"binding": "ASSETS",
-		// Worker runs first only for "/" (renders the index page); font assets
-		// under /fonts/* are served directly from ./public with the cache + CORS
-		// rules in public/_headers — no Worker hop, cached at edge.
-		"run_worker_first": ["/", "!/fonts/*"]
+		// Worker runs first for everything so it can (a) render the index at "/"
+		// and (b) 301-redirect the singular host font.grunt.si → fonts.grunt.si on
+		// ANY path. Font assets are still served via env.ASSETS.fetch with the
+		// cache + CORS rules from public/_headers.
+		"run_worker_first": true
 	},
 
 	"observability": {
@@ -32,6 +33,12 @@
 	"routes": [
 		{
 			"pattern": "fonts.grunt.si",
+			"custom_domain": true,
+			"zone_name": "grunt.si"
+		},
+		{
+			// Singular alias → 301-redirected to the canonical fonts.grunt.si in the Worker.
+			"pattern": "font.grunt.si",
 			"custom_domain": true,
 			"zone_name": "grunt.si"
 		}

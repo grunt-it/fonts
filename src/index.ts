@@ -99,6 +99,13 @@ export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const url = new URL(request.url);
 
+		// Canonical host is fonts.grunt.si (plural). Permanently redirect the
+		// singular alias font.grunt.si → fonts.grunt.si, preserving path + query.
+		if (url.hostname === "font.grunt.si") {
+			url.hostname = "fonts.grunt.si";
+			return Response.redirect(url.toString(), 301);
+		}
+
 		if (request.method === "OPTIONS") {
 			return new Response(null, { status: 204, headers: corsHeaders() });
 		}
