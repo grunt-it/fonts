@@ -1,0 +1,39 @@
+/**
+ * grunt-it/fonts — a privacy-respecting, self-hostable web-font origin.
+ *
+ * Serves the subsetted variable woff2s in ./public over fonts.grunt.si with
+ * long-lived immutable caching + permissive CORS (so any site can @font-face
+ * straight to it). No request logging, no cookies, no tracking — a small
+ * Google Fonts alternative.
+ *
+ * Wrangler config docs: https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "grunt-fonts",
+	"main": "src/index.ts",
+	"compatibility_date": "2025-04-07",
+	"compatibility_flags": ["nodejs_compat"],
+
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		// Worker runs first only for "/" (renders the index page); font assets
+		// under /fonts/* are served directly from ./public with the cache + CORS
+		// rules in public/_headers — no Worker hop, cached at edge.
+		"run_worker_first": ["/", "!/fonts/*"]
+	},
+
+	"observability": {
+		"enabled": true
+	},
+
+	// account_id is provided via CLOUDFLARE_ACCOUNT_ID env var in CI.
+	"routes": [
+		{
+			"pattern": "fonts.grunt.si",
+			"custom_domain": true,
+			"zone_name": "grunt.si"
+		}
+	]
+}

@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+
+    steps:
+      - name: ⬇️ Checkout repo
+        uses: actions/checkout@v4
+
+      - name: 🔧 Set up Bun
+        uses: oven-sh/setup-bun@v2
+
+      - name: 📦 Install dependencies
+        run: bun install
+
+      - name: 🧪 Typecheck
+        run: bun run typecheck
+
+      - name: 📁 Sync fonts into public/
+        run: bun run sync-public
+
+      - name: 🚀 Deploy to Cloudflare (fonts.grunt.si)
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: bun run deploy

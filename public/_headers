@@ -1,0 +1,15 @@
+# Cache + CORS for the font assets. Applied by Workers static-asset serving
+# (these rules override the defaults). The woff2 filenames are version-stamped,
+# so they're safe to cache immutably for a year. CORS is open so any origin can
+# @font-face straight to fonts.grunt.si — a privacy-respecting GFonts alt.
+
+# All assets under /fonts/ (woff2 + licenses): permissive CORS.
+/fonts/*
+  Access-Control-Allow-Origin: *
+  Access-Control-Allow-Methods: GET, HEAD, OPTIONS
+  Timing-Allow-Origin: *
+
+# The version-stamped woff2 files: cache immutably for a year.
+/fonts/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: font/woff2
