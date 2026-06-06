@@ -32,6 +32,13 @@ const FONT_FACES = [
 		license: "SIL Open Font License 1.1 (OFL)",
 		licenseFile: "/fonts/Quicksand-LICENSE.txt",
 	},
+	{
+		family: "Inter Variable",
+		file: "/fonts/inter-v4-latin.woff2",
+		weights: "200 700",
+		license: "SIL Open Font License 1.1 (OFL)",
+		licenseFile: "/fonts/Inter-LICENSE.txt",
+	},
 ];
 
 function corsHeaders(): Record<string, string> {
@@ -81,6 +88,12 @@ function indexHtml(origin: string): string {
     pre { background: #f4f6f4; padding: 1rem; border-radius: .5rem; overflow-x: auto; font-size: .8rem; }
     a { color: #2f8a3e; }
     footer { margin-top: 3rem; font-size: .8rem; color: #6b7280; }
+    @media (prefers-color-scheme: dark) {
+      pre { background: #1e1e1e; }
+      .lede { color: #9ca3af; }
+      .meta, footer { color: #9ca3af; }
+      a { color: #4ade80; }
+    }
   </style>
 </head>
 <body>

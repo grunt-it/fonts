@@ -8,7 +8,8 @@
   "scripts": {
     "fonts:ubuntu": "bash scripts/build-font-ubuntu-sans.sh",
     "fonts:quicksand": "bash scripts/build-font-quicksand.sh",
-    "fonts:all": "bun run fonts:ubuntu && bun run fonts:quicksand",
+    "fonts:inter": "bash scripts/build-font-inter.sh",
+    "fonts:all": "bun run fonts:ubuntu && bun run fonts:quicksand && bun run fonts:inter",
     "sync-public": "mkdir -p public/fonts && cp fonts/*.woff2 fonts/*LICENSE* fonts/*OFL* public/fonts/ 2>/dev/null; cp fonts/*.txt public/fonts/ 2>/dev/null; true",
     "predeploy": "bun run sync-public",
     "deploy": "wrangler deploy",

@@ -22,6 +22,7 @@ scripts) **and** the generated asset itself (`fonts/*.woff2`).
 | --- | --- | --- | --- | --- |
 | **Ubuntu Sans Variable** | `ubuntu-sans-v4-latin.woff2` (~65 KB) | `wght` 200–700 | Latin + Latin Extended (EU incl. sl/de) | [UFL 1.0](fonts/UbuntuSans-LICENSE.txt) |
 | **Quicksand** | `quicksand-v-latin.woff2` (~40 KB) | `wght` 300–700 | Latin + Latin Extended | [OFL 1.1](fonts/Quicksand-LICENSE.txt) |
+| **Inter Variable** | `inter-v4-latin.woff2` (~70 KB) | `wght` 200–700 | Latin + Latin Extended | [OFL 1.1](fonts/Inter-LICENSE.txt) |
 
 Each font is a **single variable file** (the whole weight range in one request),
 width axis instanced to 100, and subsetted to Latin + Latin Extended (dropping
