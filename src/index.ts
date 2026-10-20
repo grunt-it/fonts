@@ -39,6 +39,13 @@ const FONT_FACES = [
 		license: "SIL Open Font License 1.1 (OFL)",
 		licenseFile: "/fonts/Inter-LICENSE.txt",
 	},
+	{
+		family: "Inter Text",
+		file: "/fonts/inter-v4-text.woff2",
+		weights: "400 800",
+		license: "SIL Open Font License 1.1 (OFL)",
+		licenseFile: "/fonts/Inter-LICENSE.txt",
+	},
 ];
 
 function corsHeaders(): Record<string, string> {
